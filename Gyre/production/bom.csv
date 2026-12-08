@@ -1,28 +1,29 @@
-Part,Type,Quantity,Unit price (USD),Line total (USD),Link,Vendor,Funding,Notes,Designator,Footprint,Order Qty,LCSC Part Number
-10u,Part,1,0.422,0.422,https://www.lcsc.com/product-detail/C1713.html,LCSC,Grant,,C1,0805,20,C1713
-0.1u,Part,5,0.278,1.39,https://www.lcsc.com/product-detail/C49678.html,LCSC,Grant,,"C10, C11, C12, C4, C7",0805,20,C49678
-1u,Part,1,0.524,0.524,https://www.lcsc.com/product-detail/C24123.html,LCSC,Grant,,C3,0805,20,C24123
-22u,Part,1,0.219,0.219,https://www.lcsc.com/product-detail/C29277.html,LCSC,Grant,,C5,0805,10,C29277
-10n,Part,1,0.66,0.66,https://www.lcsc.com/product-detail/C282728.html,LCSC,Grant,,C8,0805,100,C282728
-2.2u,Part,1,0.968,0.968,https://www.lcsc.com/product-detail/C1731.html,LCSC,Grant,,C9,0805,20,C1731
-USBLC6-2SC6,Part,1,0.768,0.768,https://www.lcsc.com/product-detail/C7519.html,LCSC,Grant,,D1,SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL,5,C7519
-ACT red,Part,1,0.63,0.63,https://www.lcsc.com/product-detail/C84256.html,LCSC,Grant,,D2,0805,50,C84256
-USR blue,Part,1,0.59,0.59,https://www.lcsc.com/product-detail/C7496833.html,LCSC,Grant,,D3,0805,100,C7496833
-VOICE white,Part,1,0.415,0.415,https://www.lcsc.com/product-detail/C55072219.html,LCSC,Grant,,D4,0805,50,C55072219
-Conn_01x40,Part,2,0.816,1.632,https://www.lcsc.com/product-detail/C2337.html,LCSC,Grant,,"J1, J2, J3, J4",PinHeaders_1x40_P2.54mm_Vertical,5,C2337
-5.1K,Part,2,0.29,0.58,https://www.lcsc.com/product-detail/C27834.html,LCSC,Grant,,"R1, R2",0805,100,C27834
-100,Part,2,0.35,0.70,https://www.lcsc.com/product-detail/C105577.html,LCSC,Grant,,"R10, R11",0805,100,C105577
-10k,Part,3,0.32,0.96,https://www.lcsc.com/product-detail/C17414.html,LCSC,Grant,,"R3, R6, R8",0805,100,C17414
-499,Part,1,0.23,0.23,https://www.lcsc.com/product-detail/C2933453.html,LCSC,Grant,,R4,0805,100,C2933453
-100k,Part,1,0.36,0.36,https://www.lcsc.com/product-detail/C149504.html,LCSC,Grant,,R5,0805,100,C149504
-330,Part,2,0.25,0.50,https://www.lcsc.com/product-detail/C2930157.html,LCSC,Grant,,"R7, R9",0805,100,C2930157
-BOOT,Part,1,0.4295,0.4295,https://www.lcsc.com/product-detail/C596279.html,LCSC,Grant,,SW1,SW-SMD_L3.9-W2.9-LS4.8,5,C596279
-RESET,Part,1,0.4295,0.4295,https://www.lcsc.com/product-detail/C596279.html,LCSC,Grant,,SW2,SW-SMD_L3.9-W2.9-LS4.8,5,C596279
-AP2112K-3.3TRG1,Part,1,0.8415,0.8415,https://www.lcsc.com/product-detail/C51118.html,LCSC,Grant,,U1,SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL,5,C51118
-ESP32-S3-MINI-1-N8,Part,1,4.7617,4.7617,https://www.lcsc.com/product-detail/C2913206.html,LCSC,Grant,,U2,BULETM-SMD_ESP32-S3-MINI-1-N8,1,C2913206
-ICM-42688-P,Part,1,3.66,3.66,https://www.lcsc.com/product-detail/C54308212.html,LCSC,Grant,,U3,LGA-14_L3.0-W2.5-P0.50-TL,2,C54308212
-ICS-43434_C5656610,Part,1,4.2908,4.2908,https://www.lcsc.com/product-detail/C5656610.html,LCSC,Grant,,U4,MIC-SMD_6P-L3.5-W2.7-P0.90-BL,1,C5656610
-74AHCT1G125GV,Part,1,0.0734,0.0734,https://www.lcsc.com/product-detail/C52140417.html,LCSC,Grant,,U5,SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL,1,C52140417
-TYPE-C 16PIN 2MD,Part,1,1.39,1.39,https://www.lcsc.com/product-detail/C2765186.html,LCSC,Grant,,USB1,USB-C-SMD_TYPE-C-16PIN-2MD-073,20,C2765186
-PCB,PCB,1,22.98,22.98,,JLCPCB,Grant,,,,,
-Total,,,,50.4044,,,,,,,,
+﻿Designator,Footprint,Quantity,Value,LCSC Part #
+C1,0805,1,10u,
+"C10, C11, C12, C4",0805,4,0.1u,
+C3,0805,1,1u,
+C5,0805,1,22u,
+C7,0805,1,100n,
+C8,0805,1,10n,
+C9,0805,1,2.2u,
+D1,SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL,1,USBLC6-2SC6,C7519
+D2,0805,1,ACT red,
+D3,0805,1,USR blue,
+D4,0805,1,VOICE white,
+J1,PinHeader_1x04_P2.54mm_Vertical,1,UART,
+"J2, J3",PinHeader_1x20_P2.54mm_Vertical,2,Conn_01x20,
+J4,PinHeader_1x03_P2.54mm_Vertical,1,Conn_01x03,
+"R1, R2",0805,2,5.1K,
+"R10, R11",0805,2,100,
+"R3, R6, R8",0805,3,10k,
+R4,0805,1,499,
+R5,0805,1,100k,
+"R7, R9",0805,2,330,
+SW1,SW-SMD_L3.9-W2.9-LS4.8,1,BOOT,C596279
+SW2,SW-SMD_L3.9-W2.9-LS4.8,1,RESET,C596279
+U1,SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL,1,AP2112K-3.3TRG1,C51118
+U2,BULETM-SMD_ESP32-S3-MINI-1-N8,1,ESP32-S3-MINI-1-N8,C2913206
+U3,LGA-14_L3.0-W2.5-P0.50-TL,1,ICM-42688-P,C1850418
+U4,MIC-SMD_6P-L3.5-W2.7-P0.90-BL,1,ICS-43434_C5656610,C5656610
+U5,SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL,1,74AHCT1G125GV,C52140417
+USB1,USB-C-SMD_TYPE-C-16PIN-2MD-073,1,TYPE-C 16PIN 2MD,C2765186
