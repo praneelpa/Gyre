@@ -2,10 +2,11 @@
 [![View on BoardRepo](https://boardrepo.com/badge/github.svg?v=2)](https://boardrepo.com/b/6927f34e-23af-4315-b650-80ae1af71cd4?ref=github-readme)
 <!-- /boardrepo-badge:v1 -->
 
-# Gyre V1
-
-<img src="assets/gyre.png" alt="Gyre V1" width="600">
-
+<h1 align="center">Gyre V1</h1>
+<p align="center">
+  <img src="https://img.shields.io/badge/9%2B-blue?style=for-the-badge&logo=kicad&logoSize=auto" alt="KiCad">
+  <img src="https://img.shields.io/badge/ESP32--S3-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32-S3">
+</p>
 Gyre is a custom 4-layer ESP32-S3 devboard I designed in KiCad. The main idea is to have a compact USB-C board that can stream 6-axis motion data to a browser for a live 3D view, and also take voice commands over an onboard I2S mic to control an external NeoPixel LED strip.
 
 Status: PCB design and routing are done, but I haven't ordered or built the board yet.
