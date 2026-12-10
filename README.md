@@ -2,96 +2,69 @@
 [![View on BoardRepo](https://boardrepo.com/badge/github.svg?v=2)](https://boardrepo.com/b/6927f34e-23af-4315-b650-80ae1af71cd4?ref=github-readme)
 <!-- /boardrepo-badge:v1 -->
 
+# Gyre V1
 
-<h1 align="center">
-  <br>
-  <img src="assets/gyre.png" alt="Gyre V1" width="600">
-  <br>
-  Gyre V1
-  <br>
-</h1>
+<img src="assets/gyre.png" alt="Gyre V1" width="600">
 
-<h4 align="center">
-  An ESP32-S3 development board with a live 3D orientation view and voice control for LED strips!
-</h4>
+Gyre is a custom 4-layer ESP32-S3 devboard I designed in KiCad. The main idea is to have a compact USB-C board that can stream 6-axis motion data to a browser for a live 3D view, and also take voice commands over an onboard I2S mic to control an external NeoPixel LED strip.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/kicad-%2300578F.svg?style=for-the-badge&logo=kicad&logoColor=white" alt="KiCad">
-  <img src="https://img.shields.io/badge/ESP32--S3-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32-S3">
-</p>
+Status: PCB design and routing are done, but I haven't ordered or built the board yet.
 
-<p align="center">
-  <img src="assets/banner.png" alt="Gyre Banner" width="800">
-</p>
+<img src="assets/banner.png" alt="Gyre Banner" width="800">
 
-> **🚧 Work in progress:** Gyre is in the design stage. The PCB routing has been completed, but nothing has been built or tested yet.
+## Hardware overview
 
-## Features
+- ESP32-S3-MINI-1-N8 module (WiFi, BLE, native USB)
+- 6-axis IMU over SPI (Tokmas ICM-42688-P)
+- Bottom-port I2S MEMS mic (ICS-43434)
+- 74AHCT1G125 level shifter + 3-pin header for a 5V NeoPixel data line
+- USB-C for power and flashing (with ESD protection and a 3.3V AP2112K LDO)
+- BOOT and RESET buttons, plus a 4-pin UART header
+- Three status LEDs: ACT (red), USR (blue), and VOICE (white)
+- Dual 20-pin 2.54 mm breakout headers so it still works as a normal ESP32-S3 devboard
+- 4-layer PCB (SIG / GND / +3.3V / SIG), 25.4 x 62.74 mm, black soldermask with ENIG finish
 
-- **ESP32-S3-MINI-1** module with WiFi, Bluetooth and native USB
-- **Live 3D view** - a 6-axis IMU drives a web page that rotates a 3D model of the board in real time, over USB
-- **Voice control** - an I2S microphone (ICS-43434) and a small on-device model that listens for commands and controls an external NeoPixel LED strip
-- **Raspberry Pi Pico form factor** (21 x 51 mm) with Pico-style 2.54 mm pin headers
-- **Still a normal ESP32** - every usable GPIO goes to the headers, so blinking an LED or flashing your own firmware works as usual. Anything onboard that uses a pin has a solder jumper, so you can free the pin
-- **USB-C** for power, programming and data
-- **BOOT and RESET buttons**
-- **Three status LEDs** - PWR, USR (for your own code) and ACT (blinks on activity)
-- **4-layer PCB** with a black solder mask and gold (ENIG) pads
+## How it works
 
-## Functionality
+**3D orientation viewer**  
+The ESP32 reads accel/gyro data from the IMU, estimates orientation, and sends it over USB serial. A simple Web Serial page in Chrome/Edge picks it up and rotates a 3D model of the board in real time. Since there's no magnetometer, yaw will slowly drift over time.
 
-### Live 3D view
+**Voice-controlled LEDs**  
+Audio from the ICS-43434 goes to the ESP32 over I2S, where a small on-device keyword model listens for basic commands (on/off, colors, brightness) and drives an external LED strip through the 5V level shifter. The strip needs its own 5V power supply since the dev board only outputs the data signal.
 
-1. The IMU measures the board's motion.
-2. The ESP32 combines the readings into an orientation and sends it over USB serial.
-3. A web page in Chrome or Edge reads the serial port (Web Serial) and rotates a 3D model of the board to match.
+## Firmware
 
-There's no driver or app to install. The IMU has no compass, so left-right turning (yaw) will slowly drift. That's a known limit of this kind of sensor.
+There is a basic Arduino smoke-test sketch in `firmware/gyre_smoke_test/gyre_smoke_test.ino` to verify the hardware once the board is soldered. It blinks the three LEDs on boot, initializes the IMU over SPI and prints raw accel/gyro values, samples the I2S mic to trigger the VOICE LED, checks the BOOT button, and toggles the level shifter output.
 
-### Voice control
-
-1. The microphone sends audio to the ESP32 over I2S.
-2. A small model running on the ESP32 listens for trained words such as "on", "off", colors and brightness levels.
-3. Recognized words are combined into a command, for example "blue lights".
-4. The ESP32 sends the command to the LED strip through a level shifter on the data line.
-
-The strip is a separate part and has its own 5 V supply. Gyre only sends the data signal, because a room-sized strip can draw far more current than USB provides. The model is trained on a fixed set of words, so it works best for the voice it was trained on.
-
-## PCB
-
-Designed in KiCad. The board uses a 4-layer stackup (SIG/GND/PWR/SIG) with a black solder mask, gold (ENIG) pads and white silkscreen.
+## Schematic & PCB
+Designed in KiCad 9.
 
 ### Schematic
-
 <img src="assets/schematic.svg" alt="Schematic" width="800"/>
 
-### PCB Layers
+### Layers
 
-**Layer 1 (F.Cu):**
-
+Layer 1 (F.Cu):
 <img src="assets/layer_1.png" alt="PCB Layer 1" width="800"/>
 
-**Layer 2 (Ground):**
-
+Layer 2 (GND):
 <img src="assets/layer_2.png" alt="PCB Layer 2" width="800"/>
 
-**Layer 3 (+3.3V):**
-
+Layer 3 (+3.3V):
 <img src="assets/layer_3.png" alt="PCB Layer 3" width="800"/>
 
-**Layer 4 (B.Cu):**
-
+Layer 4 (B.Cu):
 <img src="assets/layer_4.png" alt="PCB Layer 4" width="800"/>
 
-**Front View:**
+### 3D Renders
 
+Front:
 <img src="assets/front.png" alt="PCB Front" width="800"/>
 
-**Back View:**
-
+Back:
 <img src="assets/back.png" alt="PCB Back" width="800"/>
 
-### BOM
+## BOM
 
 | Designator | Footprint | Qty Per Board | Order Qty | Value | Price | LCSC Part |
 |---|---|---|---|---|---|---|
@@ -121,14 +94,7 @@ Designed in KiCad. The board uses a 4-layer stackup (SIG/GND/PWR/SIG) with a bla
 | U5 | SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL | 1 | 1 | 74AHCT1G125GV | $0.0734 | [C52140417](https://www.lcsc.com/product-detail/C52140417.html) |
 | USB1 | USB-C-SMD_TYPE-C-16PIN-2MD-073 | 1 | 20 | TYPE-C 16PIN 2MD | $1.3900 | [C2765186](https://www.lcsc.com/product-detail/C2765186.html) |
 
-## Credits
-
-This project uses:
-
-- [KiCad](https://www.kicad.org/)
-- [Espressif](https://www.espressif.com/) for the ESP32-S3 module and its hardware design guidelines
-
 ---
 
-> GitHub [@praneelpa](https://github.com/praneelpa) ·
-> MIT License
+Made with KiCad and Espressif's ESP32-S3 hardware guidelines.  
+GitHub [@praneelpa](https://github.com/praneelpa) · MIT License
